@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Organic Amplification - Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: #1DA1F2 #0a0a0a;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: start;
+            position: relative;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(29, 161, 242, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Cover Slide */
+        .cover {
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #16213e 100%);
+        }
+
+        .cover::before {
+            background: radial-gradient(circle at 50% 50%, rgba(29, 161, 242, 0.2) 0%, transparent 70%);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #1DA1F2 0%, #8A2BE2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            box-shadow: 0 20px 60px rgba(29, 161, 242, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1DA1F2 0%, #8A2BE2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .tags {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 12px 30px;
+            background: rgba(29, 161, 242, 0.1);
+            border: 2px solid #1DA1F2;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1DA1F2;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Standard Slide Layouts */
+        h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1DA1F2;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(29, 161, 242, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            border-color: #1DA1F2;
+            box-shadow: 0 20px 40px rgba(29, 161, 242, 0.2);
+        }
+
+        .problem-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1DA1F2 0%, #8A2BE2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .problem-card p {
+            color: #a0a0a0;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .list-items {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .list-items li {
+            padding: 20px;
+            margin-bottom: 15px;
+            background: rgba(29, 161, 242, 0.05);
+            border-left: 4px solid #1DA1F2;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            transition: all 0.3s ease;
+        }
+
+        .list-items li:hover {
+            background: rgba(29, 161, 242, 0.1);
+            transform: translateX(10px);
+        }
+
+        .highlight {
+            color: #1DA1F2;
+            font-weight: 600;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(29, 161, 242, 0.2);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            border-color: #8A2BE2;
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.2);
+        }
+
+        .feature-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1DA1F2;
+        }
+
+        .feature-box p {
+            color: #c0c0c0;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .step-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .step {
+            display: flex;
+            align-items: start;
+            gap: 25px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(29, 161, 242, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            background: rgba(29, 161, 242, 0.05);
+            border-color: #1DA1F2;
+        }
+
+        .step-number {
+            min-width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1DA1F2 0%, #8A2BE2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .step-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .step-content p {
+            color: #a0a0a0;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(29, 161, 242, 0.2);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: #8A2BE2;
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1DA1F2 0%, #8A2BE2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .pricing-box {
+            background: linear-gradient(135deg, rgba(29, 161, 242, 0.1) 0%, rgba(138, 43, 226, 0.1) 100%);
+            border: 2px solid #1DA1F2;
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #1DA1F2;
+            margin: 20px 0;
+        }
+
+        .price-detail {
+            font-size: 1.3rem;
+            color: #c0c0c0;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #1DA1F2 0%, #8A2BE2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(29, 161, 242, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(29, 161, 242, 0.6);
+        }
+
+        .closing-text {
+            font-size: 2.5rem;
+            font-weight: 300;
+            text-align: center;
+            line-height: 1.6;
+            color: #ffffff;
+            margin-bottom: 40px;
+        }
+
+        .closing-highlight {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1DA1F2;
+            display: block;
+            margin-top: 20px;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .subtitle { font-size: 1.3rem; }
+            .two-column { grid-template-columns: 1fr; }
+            .slide { padding: 40px 20px; }
+            .problem-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Cover -->
+        <div class="slide cover">
+            <div class="content">
+                <div class="logo">𝕏</div>
+                <h1>Strategic Organic Amplification</h1>
+                <p class="subtitle">Boosting Visibility, Credibility & Community Presence on X</p>
+                <div class="tags">
+                    <span class="tag">Organic</span>
+                    <span class="tag">Human</span>
+                    <span class="tag">Crypto-native</span>
+                </div>
+            </div>
+            <div class="slide-number">01</div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <div class="content">
+                <h2>The Problem</h2>
+                <p style="font-size: 1.3rem; color: #c0c0c0; margin-bottom: 30px;">Many strong projects face a visibility gap on X</p>
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-icon">📊</div>
+                        <h3>Engagement Mismatch</h3>
+                        <p>High follower count, but low visible engagement on posts</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">👥</div>
+                        <h3>Weak Social Proof</h3>
+                        <p>Posts don't reflect the size or strength of your community</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">📉</div>
+                        <h3>Credibility Gap</h3>
+                        <p>Weak social proof for partners, users, and investors</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">⚙️</div>
+                        <h3>Algorithm Struggles</h3>
+                        <p>Under-delivering reach due to limited early interaction</p>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 1.5rem; margin-top: 50px; color: #1DA1F2; font-weight: 600;">Result: Good content, but not enough momentum to travel</p>
+            </div>
+            <div class="slide-number">02</div>
+        </div>
+
+        <!-- Slide 3: X Algorithm Reality -->
+        <div class="slide">
+            <div class="content">
+                <h2>Why This Matters</h2>
+                <p style="font-size: 1.4rem; color: #c0c0c0; margin-bottom: 40px;">The X Algorithm Reality</p>
+                <ul class="list-items">
+                    <li><span class="highlight">Early engagement matters most:</span> Likes, replies, and quote tweets in the first minutes</li>
+                    <li><span class="highlight">Context-aware conversations:</span> Genuine human interactions over bot activity</li>
+                    <li><span class="highlight">Discussion depth wins:</span> Quality dialogue over surface-level metrics</li>
+                    <li><span class="highlight">Consistency is key:</span> Regular interaction from active, credible accounts</li>
+                </ul>
+                <div style="background: rgba(29, 161, 242, 0.1); border-left: 4px solid #1DA1F2; padding: 30px; margin-top: 50px; border-radius: 10px;">
+                    <p style="font-size: 1.4rem; color: #ffffff; font-weight: 600;">Key Insight: Posting alone doesn't create visibility. Reaction quality does.</p>
+                </div>
+            </div>
+            <div class="slide-number">03</div>
+        </div>
+
+        <!-- Slide 4: Our Objective -->
+        <div class="slide">
+            <div class="content">
+                <h2>Our Objective</h2>
+                <p style="font-size: 1.3rem; color: #c0c0c0; margin-bottom: 40px;">Help your project boost its social presence and credibility through real, organic engagement</p>
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-icon">📈</div>
+                        <h3>Increase Visibility</h3>
+                        <p>Get your posts in front of the right audiences at the right time</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">💬</div>
+                        <h3>Active Community</h3>
+                        <p>Make your account look community-driven and engaged</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">⚖️</div>
+                        <h3>Aligned Metrics</h3>
+                        <p>Match engagement levels with your follower count</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">🤝</div>
+                        <h3>Strengthen Perception</h3>
+                        <p>Build credibility with partners, users, and investors</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">04</div>
+        </div>
+
+        <!-- Slide 5: Our Solution -->
+        <div class="slide">
+            <div class="content">
+                <h2>Our Solution</h2>
+                <p style="font-size: 1.5rem; color: #1DA1F2; margin-bottom: 30px; font-weight: 600;">Strategic Amplification</p>
+                <p style="font-size: 1.3rem; color: #c0c0c0; margin-bottom: 50px;">Subtle, human-led amplification that nudges posts into visibility without looking forced or artificial.</p>
+                <div class="two-column">
+                    <div>
+                        <div class="feature-box">
+                            <h3>Not Bot Traffic</h3>
+                            <p>Every interaction comes from real people who understand crypto culture and DeFi</p>
+                        </div>
+                        <div class="feature-box">
+                            <h3>Not Fake Engagement</h3>
+                            <p>Thoughtful comments and discussions that add real value to your posts</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feature-box">
+                            <h3>Guided Attention</h3>
+                            <p>Strategic positioning to trigger algorithmic pickup and organic reach</p>
+                        </div>
+                        <div class="feature-box">
+                            <h3>Natural Growth</h3>
+                            <p>Amplification that blends seamlessly with your existing community</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">05</div>
+        </div>
+
+        <!-- Slide 6: What We Do -->
+        <div class="slide">
+            <div class="content">
+                <h2>What We Do</h2>
+                <div class="feature-box">
+                    <h3>💬 Smart Comments</h3>
+                    <p>Realistic replies and value-adding questions that spark meaningful discussion</p>
+                </div>
+                <div class="feature-box">
+                    <h3>🔁 Quote Tweets & Retweets</h3>
+                    <p>Custom captions written to match your brand voice and narrative</p>
+                </div>
+                <div class="feature-box">
+                    <h3>❤️ Strategic Likes</h3>
+                    <p>Early likes to help the algorithm recognize momentum immediately</p>
+                </div>
+                <div class="feature-box">
+                    <h3>⚡ Engagement Storms</h3>
+                    <p>Focused bursts for key moments: AMAs, partnerships, product launches</p>
+                </div>
+                <div class="feature-box">
+                    <h3>🎯 Priority Support</h3>
+                    <p>Extra attention on your most important posts and announcements</p>
+                </div>
+            </div>
+            <div class="slide-number">06</div>
+        </div>
+
+        <!-- Slide 7: How It Works -->
+        <div class="slide">
+            <div class="content">
+                <h2>How It Works</h2>
+                <p style="font-size: 1.3rem; color: #c0c0c0; margin-bottom: 30px;">Execution Flow</p>
+                <div class="step-flow">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Alignment</h4>
+                            <p>We sync on your content strategy and posting rhythm</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Identification</h4>
+                            <p>Identify posts worth amplifying (quality over quantity)</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Early Engagement</h4>
+                            <p>Immediate engagement within minutes after posts go live</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Conversation Layering</h4>
+                            <p>Build depth with replies → replies-on-replies</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Compound Growth</h4>
+                            <p>Algorithm pickup triggers organic reach that compounds naturally</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">07</div>
+        </div>
+
+        <!-- Slide 8: The Team -->
+        <div class="slide">
+            <div class="content">
+                <h2>The Team & Execution Model</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Crypto-native Contributors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">19-21</div>
+                        <div class="stat-label">Accounts per Person</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Real People</div>
+                    </div>
+                </div>
+                <ul class="list-items" style="margin-top: 50px;">
+                    <li>Core team of <span class="highlight">8 crypto-native contributors</span> + lead strategist</li>
+                    <li>Team <span class="highlight">expands based on campaign scope</span> and objectives</li>
+                    <li>Engagement handled by <span class="highlight">real people who understand DeFi, infrastructure, and crypto culture</span></li>
+                    <li>Multiple active profiles managed to enable <span class="highlight">diverse viewpoints, natural interaction, and realistic discussions</span></li>
+                </ul>
+                <p style="text-align: center; font-size: 1.5rem; margin-top: 50px; color: #1DA1F2; font-weight: 600;">Goal: Powerful amplification that blends in naturally. No obvious shilling.</p>
+            </div>
+            <div class="slide-number">08</div>
+        </div>
+
+        <!-- Slide 9: Narrative Distribution -->
+        <div class="slide">
+            <div class="content">
+                <h2>Narrative Distribution</h2>
+                <p style="font-size: 1.4rem; color: #c0c0c0; margin-bottom: 40px;">Beyond Your Timeline</p>
+                <div class="two-column">
+                    <div>
+                        <div class="feature-box">
+                            <h3>🌐 Ecosystem Integration</h3>
+                            <p>Push discussions into DeFi and ecosystem hubs where your audience already exists</p>
+                        </div>
+                        <div class="feature-box">
+                            <h3>🎯 Strategic Positioning</h3>
+                            <p>Join existing conversations around related sectors: L2s, infrastructure, tooling</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feature-box">
+                            <h3>🔄 Multi-angle Framing</h3>
+                            <p>Present your project from different perspectives: utility, incentives, adoption</p>
+                        </div>
+                        <div class="feature-box">
+                            <h3>✨ Organic Curiosity</h3>
+                            <p>Encourage natural product exploration, not forced promotion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">09</div>
+        </div>
+
+        <!-- Slide 10: Budget & Volume -->
+        <div class="slide">
+            <div class="content">
+                <h2>Investment & Volume</h2>
+                <div class="pricing-box">
+                    <p class="price-detail">Starting at</p>
+                    <div class="price">$250<span style="font-size: 2rem; color: #a0a0a0;">/week</span></div>
+                    <p class="price-detail">Comprehensive engagement package</p>
+                </div>
+                <div class="problem-grid" style="margin-top: 50px;">
+                    <div class="problem-card">
+                        <h3>7-10 tweets/day</h3>
+                        <p>Consistent daily amplification</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>Custom Quote Tweets</h3>
+                        <p>Tailored copy for maximum impact</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>Comment Storms</h3>
+                        <p>When your moments need it most</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>Weekly Recaps</h3>
+                        <p>Optional feedback & insights</p>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 1.2rem; margin-top: 40px; color: #a0a0a0;">Flexible pricing available based on goals and volume requirements</p>
+            </div>
+            <div class="slide-number">10</div>
+        </div>
+
+        <!-- Slide 11: KPIs -->
+        <div class="slide">
+            <div class="content">
+                <h2>What to Expect</h2>
+                <p style="font-size: 1.3rem; color: #c0c0c0; margin-bottom: 40px;">Key Performance Indicators</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">2-4x</div>
+                        <div class="stat-label">Impression Increase</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">&lt;5min</div>
+                        <div class="stat-label">Initial Engagement</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Credible Interactions</div>
+                    </div>
+                </div>
+                <ul class="list-items" style="margin-top: 50px;">
+                    <li><span class="highlight">Instant momentum:</span> Engagement within minutes of tweets going live</li>
+                    <li><span class="highlight">Measurable growth:</span> 2x–4x increase in impressions on amplified posts</li>
+                    <li><span class="highlight">Quality interactions:</span> Cleaner, more credible reply sections</li>
+                    <li><span class="highlight">Sustained activity:</span> Consistent, authentic-looking engagement</li>
+                    <li><span class="highlight">Enhanced credibility:</span> Improved social proof for partners and users</li>
+                </ul>
+                <p style="text-align: center; font-size: 1.4rem; margin-top: 50px; color: #1DA1F2; font-weight: 600;">No bots. No spam. No low-effort replies.</p>
+            </div>
+            <div class="slide-number">11</div>
+        </div>
+
+        <!-- Slide 12: Closing -->
+        <div class="slide cover">
+            <div class="content">
+                <p class="closing-text">
+                    <span class="closing-highlight">Real engagement. Real growth.</span>
+                </p>
+                <div style="margin-top: 60px;">
+                    <button class="cta-button">Let's Talk</button>
+                </div>
+            </div>
+            <div class="slide-number">12</div>
+        </div>
+    </div>
+</body>
+</html>
